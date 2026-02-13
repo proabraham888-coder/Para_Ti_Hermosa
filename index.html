@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>馃捇 Amor en C贸digo 馃挅</title>
+    <title> Amor en Codigo </title>
     <style>
         * {
             margin: 0;
@@ -55,7 +55,7 @@
             100% { transform: translateY(100vh); opacity: 0; }
         }
 
-        /* Mensaje principal con animaci贸n */
+        /* Mensaje principal con animacion */
         .mensaje {
             position: absolute;
             top: 50%;
@@ -85,7 +85,7 @@
             100% { opacity: 1; transform: translate(-50%, -50%); }
         }
 
-        /* Control de m煤sica - ahora con bot贸n */
+        /* Control de musica - ahora con boton */
         .control-musica {
             position: absolute;
             bottom: 20px;
@@ -118,7 +118,7 @@
             display: none;
         }
 
-        /* Adaptable a m贸viles */
+        /* Adaptable a moviles */
         @media (max-width: 500px) {
             .columna { width: 0.9rem; }
             .columna-normal { font-size: 0.9rem; }
@@ -140,17 +140,17 @@
     <!-- Audio MP3 directo con loop -->
     <audio id="mi-audio" loop>
         <source src="https://files.catbox.moe/pdtz0n.mp3" type="audio/mpeg">
-        Tu navegador no soporta audio. 馃様
+        Tu navegador no soporta audio. 
     </audio>
 
-    <!-- Bot贸n para reproducir (sin maricadas) -->
+    <!-- Boton para reproducir (sin maricadas) -->
     <div class="control-musica" id="play-btn">
-        REPRODUCIR M脷SICA 馃敟
+        Inicio
     </div>
 
     <script>
         // Caracteres Matrix + letras del mensaje
-        const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*()_+-=[]{}|;:,.<>?AMORCODIGO';
+        const caracteres = 'ABCDEFGHIJKLMABRAHAMPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*()_+-=[]{}|;:,.<>?AMORCODIGO';
         const anchoPantalla = window.innerWidth;
         const tamanoColumna = 18;
         const cantidadColumnas = Math.floor(anchoPantalla / tamanoColumna);
@@ -189,9 +189,9 @@
         function mostrarMensajeSecreto() {
             const mensajesSecretos = [
                 "// BUSCANDO AMOR...",
-                "// AMOR ENCONTRADO 鉁旓笍",
-                "// CARGANDO EMOCI脫N... 99%",
-                "// 隆LISTO PARA ENVIAR!"
+                "// AMOR ENCONTRADO ♥️♥️",
+                "// CARGANDO EMOCION... 99%",
+                "// lISTO PARA ENVIAR!"
             ];
 
             let contador = 0;
@@ -212,7 +212,7 @@
             }, 5000);
         }
 
-        // Control de m煤sica con bot贸n
+        // Control de musica con boton
         playBtn.addEventListener('click', () => {
             if (audio.paused) {
                 audio.play().then(() => {
@@ -243,7 +243,39 @@
             location.reload();
         });
     </script>
-</body>
+    <!-- Marca de agua con animación de escritura -->
+<div class="watermark">Abraham - Develooper</div>
+
+<style>
+    .watermark {
+        position: fixed;
+        bottom: 15px;
+        right: 20px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.8rem;
+        color: #00ff41;
+        opacity: 0.25;               /* Semi-transparente para no estorbar */
+        pointer-events: none;        /* No interfiere con clicks */
+        transform: rotate(-15deg);   /* Rotación clásica de watermark */
+        white-space: nowrap;
+        z-index: 5;                  /* Encima del Matrix pero debajo del botón y mensaje */
+        overflow: hidden;            /* Para la animación de escribir */
+        border-right: 3px solid #00ff41; /* Cursor parpadeante */
+        animation: 
+            typing 4s steps(22) infinite alternate,  /* 22 = longitud aprox del texto */
+            blink 0.7s step-end infinite alternate;
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to   { width: 100%; }
+    }
+
+    @keyframes blink {
+        from { border-color: transparent; }
+        to   { border-color: #00ff41; }
+    }
+</style>
 </html>eX = e.offsetX;
             mouseY = e.offsetY;
             if (mouseX < width / 2) {
