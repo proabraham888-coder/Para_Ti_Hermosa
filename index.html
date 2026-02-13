@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>馃捇 Amor en C贸digo 馃挅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #000000;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Efecto Matrix mejorado */
+        .matrix {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .columna {
+            width: 1.1rem;
+            position: absolute;
+            top: -100%;
+            animation: caer linear infinite;
+            text-align: center;
+        }
+
+        .columna-normal {
+            color: #00ff41;
+            font-size: 1.1rem;
+        }
+
+        .columna-destacada {
+            color: #00ffff;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Mensaje principal con animaci贸n */
+        .mensaje {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            animation: aparecer 2s ease 3s forwards;
+        }
+
+        .mensaje h1 {
+            color: #00ff41;
+            text-shadow: 0 0 15px rgba(0, 255, 65, 0.9);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mensaje p {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            font-size: 1.3rem;
+        }
+
+        @keyframes aparecer {
+            0% { opacity: 0; transform: translate(-50%, -45%); }
+            100% { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        /* Control de m煤sica - ahora con bot贸n */
+        .control-musica {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 2px solid #00ff41;
+            color: #00ff41;
+            font-size: 1.2rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s;
+        }
+
+        .control-musica:hover {
+            background-color: #00ff41;
+            color: #000;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .control-musica:active {
+            transform: translateX(-50%) scale(0.95);
+        }
+
+        /* Audio oculto */
+        #mi-audio {
+            display: none;
+        }
+
+        /* Adaptable a m贸viles */
+        @media (max-width: 500px) {
+            .columna { width: 0.9rem; }
+            .columna-normal { font-size: 0.9rem; }
+            .columna-destacada { font-size: 1rem; }
+            .mensaje h1 { font-size: 1.8rem; padding: 0 10px; }
+            .mensaje p { font-size: 1rem; }
+            .control-musica { font-size: 1rem; padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix" id="matrix"></div>
+
+    <div class="mensaje">
+        <h1>UN KOFSITO O QUE BOT</h1>
+        <p>PERO SIN MARICADAS GEY</p>
+    </div>
+
+    <!-- Audio MP3 directo con loop -->
+    <audio id="mi-audio" loop>
+        <source src="https://files.catbox.moe/pdtz0n.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio. 馃様
+    </audio>
+
+    <!-- Bot贸n para reproducir (sin maricadas) -->
+    <div class="control-musica" id="play-btn">
+        REPRODUCIR M脷SICA 馃敟
+    </div>
+
+    <script>
+        // Caracteres Matrix + letras del mensaje
+        const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*()_+-=[]{}|;:,.<>?AMORCODIGO';
+        const anchoPantalla = window.innerWidth;
+        const tamanoColumna = 18;
+        const cantidadColumnas = Math.floor(anchoPantalla / tamanoColumna);
+        const matrix = document.getElementById('matrix');
+        const audio = document.getElementById('mi-audio');
+        const playBtn = document.getElementById('play-btn');
+
+        // Crear columnas con variedad
+        function crearColumnas() {
+            for (let i = 0; i < cantidadColumnas; i++) {
+                const columna = document.createElement('div');
+                columna.classList.add('columna');
+
+                if (Math.random() > 0.7) {
+                    columna.classList.add('columna-destacada');
+                } else {
+                    columna.classList.add('columna-normal');
+                }
+
+                columna.style.left = `${i * tamanoColumna}px`;
+                columna.style.animationDuration = `${3 + Math.random() * 8}s`;
+                columna.style.animationDelay = `${Math.random() * 6}s`;
+
+                let texto = '';
+                const cantidadCaracteres = Math.floor(window.innerHeight / 18);
+                for (let j = 0; j < cantidadCaracteres; j++) {
+                    const caracterAleatorio = caracteres[Math.floor(Math.random() * caracteres.length)];
+                    texto += caracterAleatorio + '<br>';
+                }
+                columna.innerHTML = texto;
+                matrix.appendChild(columna);
+            }
+        }
+
+        // Efecto de mensajes secretos
+        function mostrarMensajeSecreto() {
+            const mensajesSecretos = [
+                "// BUSCANDO AMOR...",
+                "// AMOR ENCONTRADO 鉁旓笍",
+                "// CARGANDO EMOCI脫N... 99%",
+                "// 隆LISTO PARA ENVIAR!"
+            ];
+
+            let contador = 0;
+            setInterval(() => {
+                const secreto = document.createElement('div');
+                secreto.style.position = 'absolute';
+                secreto.style.top = `${Math.random() * 80}%`;
+                secreto.style.left = `${Math.random() * 80}%`;
+                secreto.style.color = '#00ff41';
+                secreto.style.fontSize = '0.9rem';
+                secreto.style.opacity = '0.7';
+                secreto.textContent = mensajesSecretos[contador];
+                matrix.appendChild(secreto);
+
+                setTimeout(() => secreto.remove(), 3000);
+
+                contador = (contador + 1) % mensajesSecretos.length;
+            }, 5000);
+        }
+
+        // Control de m煤sica con bot贸n
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playBtn.textContent = 'M脷SICA SONANDO 馃敟';
+                    playBtn.style.backgroundColor = '#00ffff';
+                    playBtn.style.color = '#000';
+                }).catch(err => {
+                    console.log('Error al reproducir:', err);
+                    playBtn.textContent = 'Error - Intenta de nuevo';
+                });
+            } else {
+                audio.pause();
+                playBtn.textContent = 'REPRODUCIR M脷SICA 馃敟';
+                playBtn.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+                playBtn.style.color = '#00ff41';
+            }
+        });
+
+        // Iniciar todo
+        window.addEventListener('load', () => {
+            crearColumnas();
+            setTimeout(mostrarMensajeSecreto, 8000);
+        });
+
+        // Ajustar al resize
+        window.addEventListener('resize', () => {
+            matrix.innerHTML = '';
+            location.reload();
+        });
+    </script>
+</body>
+</html>eX = e.offsetX;
+            mouseY = e.offsetY;
+            if (mouseX < width / 2) {
+                aimAngle = Math.atan2(mouseY - gunY, mouseX - gunX);
+            }
+        });
+        canvas.addEventListener('mousedown', (e) => {
+            if (mouseX >= width / 2) {
+                shoot();
+            }
+        });
+
+        // Touch events
+        canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+        canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+        canvas.addEventListener('touchend', handleTouchMove, { passive: false }); // Actualizar aim al soltar
+
+        // Resize y loop
+        window.addEventListener('resize', resize);
+        resize();
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        gameLoop();
+
+        // Lock landscape si posible
+        if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+        }
+    </script>
+</body>
+</html>
